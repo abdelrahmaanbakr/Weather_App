@@ -26,13 +26,17 @@ export default function WeatherCard() {
   }
    function getIcon(conditionText) {
     const text = conditionText.toLowerCase();
-    if (text.includes("sun") || text.includes("clear")) return "☀️";
-    if (text.includes("cloud")) return "☁️";
+
+    if (text.includes("thunder") || text.includes("storm")) return "⛈️";
     if (text.includes("rain") || text.includes("drizzle")) return "🌧️";
-    if (text.includes("snow") || text.includes("sleet")) return "❄️";
+    if (text.includes("snow") || text.includes("sleet") || text.includes("hail")) return "❄️";
     if (text.includes("fog") || text.includes("mist")) return "🌫️";
+    if (text.includes("cloud") && text.includes("sun")) return "🌤️"; // partly cloudy
+    if (text.includes("cloud")) return "☁️";
+    if (text.includes("sun") || text.includes("clear")) return "☀️";
+
     return "🌥️"; // default
-  }
+}
 
   return (
     <div className='container mx-auto bg-white rounded-2xl w-[360px] shadow-md p-6 space-y-4'>
